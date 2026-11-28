@@ -30,23 +30,26 @@
         "webmozart/assert": "^1.11"
     },
     "require-dev": {
-        "donatj/mock-webserver": "2.7.2",
-        "friendsoftwig/twigcs": "6.7.0",
-        "j13k/yaml-lint": "1.1.9",
-        "php-parallel-lint/php-parallel-lint": "1.4.0",
-        "phpmd/phpmd": "3.0.0",
-        "phpro/grumphp": "2.27.2",
-        "phpstan/extension-installer": "1.4.3",
-        "phpstan/phpstan": "2.3.7",
-        "phpstan/phpstan-doctrine": "2.1.2",
-        "phpstan/phpstan-webmozart-assert": "2.0.0",
-        "phpunit/phpunit": "9.6.39",
-        "rector/rector": "2.0.10",
-        "seld/jsonlint": "1.11.0",
-        "slevomat/coding-standard": "8.16.0",
-        "squizlabs/php_codesniffer": "3.13.6",
-        "sylius-labs/coding-standard": "4.4.0",
-        "sylius/test-application": "^2.2@alpha"
+        "donatj/mock-webserver": "^2.10",
+        "friendsoftwig/twigcs": "^6.7",
+        "php-parallel-lint/php-parallel-lint": "^1.4",
+        "phpmd/phpmd": "^3.0",
+        "phpro/grumphp": "^2.27",
+        "phpstan/extension-installer": "^1.4",
+        "phpstan/phpstan": "^2.3",
+        "phpstan/phpstan-doctrine": "^2.1",
+        "phpstan/phpstan-phpunit": "^2.1",
+        "phpstan/phpstan-strict-rules": "^2.1",
+        "phpstan/phpstan-webmozart-assert": "^2.0",
+        "phpunit/phpunit": "^11.5 || ^12.0",
+        "povils/phpmnd": "^3.6",
+        "rector/rector": "^2.9",
+        "seld/jsonlint": "^1.12",
+        "squizlabs/php_codesniffer": "^3.13",
+        "sylius-labs/coding-standard": "^4.5",
+        "sylius/test-application": "^2.2@alpha",
+        "symfony/browser-kit": "^7.4 || ^8.0",
+        "symfony/css-selector": "^7.4 || ^8.0"
     },
     "prefer-stable": true,
     "minimum-stability": "dev",
@@ -66,7 +69,6 @@
         "sort-packages": true,
         "allow-plugins": {
             "dealerdirect/phpcodesniffer-composer-installer": true,
-            "symfony/thanks": true,
             "phpro/grumphp": true,
             "phpstan/extension-installer": true,
             "php-http/discovery": true,
@@ -75,7 +77,6 @@
         }
     },
     "scripts": {
-        "fix-ecs": "ecs check -c ruleset/ecs.php --fix --ansi --clear-cache",
         "test-application:install": [
             "@test-application:database",
             "@test-application:front"
