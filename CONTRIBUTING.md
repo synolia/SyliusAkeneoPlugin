@@ -19,6 +19,11 @@ make serve      # Symfony local web server on the test application
 `make install` installs the Composer dependencies and the frontend assets of the test application,
 then creates the database, runs the migrations and loads the `default` fixtures suite (`test` environment by default).
 
+The frontend assets of the test application are built with Yarn 1 (classic): Yarn 2+ is not supported.
+
+Without `make`, run `composer install`, then `composer test-application:install`
+(database and frontend assets, in the `dev` environment unless `APP_ENV` is set, e.g. `APP_ENV=test composer test-application:install`).
+
 To reset the test environment:
 
 ```bash
