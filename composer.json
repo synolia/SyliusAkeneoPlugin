@@ -11,7 +11,7 @@
     "description": "Akeneo connector for Sylius.",
     "license": "EUPL-1.2",
     "require": {
-        "php": "^8.2",
+        "php": "^8.3",
         "ext-json": "*",
         "akeneo/api-php-client": ">=8.0 <12.0",
         "behat/transliterator": "^1.3",
