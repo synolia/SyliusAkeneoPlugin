@@ -14,7 +14,7 @@ final class JsonReferenceEntityAttributeValueProcessor implements ReferenceEntit
     }
 
     /**
-     * @inheritdoc
+     * {@inheritdoc}
      */
     public function support(
         string $attributeCode,
@@ -29,7 +29,7 @@ final class JsonReferenceEntityAttributeValueProcessor implements ReferenceEntit
     }
 
     /**
-     * @inheritdoc
+     * {@inheritdoc}
      */
     public function getValue(
         string $attributeCode,

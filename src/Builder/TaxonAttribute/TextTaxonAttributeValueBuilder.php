@@ -26,7 +26,7 @@ final class TextTaxonAttributeValueBuilder implements TaxonAttributeValueBuilder
     }
 
     /**
-     * @inheritdoc
+     * {@inheritdoc}
      *
      * @param string $value
      */
