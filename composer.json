@@ -31,6 +31,7 @@
     },
     "require-dev": {
         "donatj/mock-webserver": "2.7.2",
+        "friendsoftwig/twigcs": "6.7.0",
         "j13k/yaml-lint": "1.1.9",
         "php-parallel-lint/php-parallel-lint": "1.4.0",
         "phpmd/phpmd": "3.0.0",
