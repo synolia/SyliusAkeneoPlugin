@@ -1,3 +1,9 @@
+# UPGRADE FROM `v5.1.0` TO `v5.1.1`
+
+* A new migration creates the `asset_idx` index of the `akeneo_assets` table (`family_code`, `asset_code`, `attribute_code`),
+  declared by the `Asset` mapping but missing from the plugin migrations: run `bin/console doctrine:migrations:migrate`.
+  Nothing to do if your project already created this index in one of its own migrations: the plugin migration then changes nothing.
+
 # UPGRADE FROM `v5.0.x` TO `v5.1.0`
 
 * **BC BREAK**: Symfony 6.4 is no longer supported: the plugin requires Symfony 7.4 or 8.x.
