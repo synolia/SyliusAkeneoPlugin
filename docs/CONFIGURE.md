@@ -53,11 +53,6 @@ Option "**common**" :
 The common model on akeneo will become the product on sylius and all the other axes on akeneo will become a combination of options for the product variant.
 
 
-### The Akeneo API configuration can be setup in Sylius Admin.
-
-⚠️ Deprecated, use env variables instead ⚠️
-
-![Api Configuration](media/api_configuration.png)
 ---
 
 Next step: [Advanced configuration](CONFIGURE_DETAIL.md)
