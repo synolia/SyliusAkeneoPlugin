@@ -11,9 +11,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\AsController;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Synolia\SyliusAkeneoPlugin\Entity\CategoryConfiguration;
-use Synolia\SyliusAkeneoPlugin\Exceptions\ApiNotConfiguredException;
 use Synolia\SyliusAkeneoPlugin\Form\Type\CategoriesConfigurationType;
-use Synolia\SyliusAkeneoPlugin\Provider\Configuration\Api\ApiConnectionProviderInterface;
 use Synolia\SyliusAkeneoPlugin\Repository\CategoryConfigurationRepository;
 
 #[AsController]
@@ -23,19 +21,11 @@ final class CategoriesController extends AbstractController
         private EntityManagerInterface $entityManager,
         private CategoryConfigurationRepository $categoriesConfigurationRepository,
         private TranslatorInterface $translator,
-        private ApiConnectionProviderInterface $apiConnectionProvider,
     ) {
     }
 
     public function __invoke(Request $request): Response
     {
-        try {
-            $this->apiConnectionProvider->get();
-        } catch (ApiNotConfiguredException) {
-            $request->getSession()->getFlashBag()->add('error', $this->translator->trans('sylius.ui.admin.akeneo.not_configured_yet'));
-
-            return $this->redirectToRoute('sylius_akeneo_connector_api_configuration');
-        }
         $categoriesConfigurations = $this->categoriesConfigurationRepository->getCategoriesConfiguration();
         if (!$categoriesConfigurations instanceof CategoryConfiguration) {
             $categoriesConfigurations = new CategoryConfiguration();
