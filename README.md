@@ -31,12 +31,13 @@
 
 ## Requirements
 
-|            | Version |
-|:-----------|:--------|
-| PHP        | ^8.3    |
-| Sylius     | ^2.2    |
-| Symfony    | ^6.4 \|\| ^7.4 \|\| ^8.0 |
-| Akeneo PIM | >=v6.0  |
+|            | Version                                              |
+|:-----------|:-----------------------------------------------------|
+| PHP        | ^8.3 (8.4+ for Symfony 8)                            |
+| Sylius     | ^2.2                                                 |
+| Symfony    | ^7.4 \|\| ^8.0 (Symfony 8 requires Sylius 2.3)       |
+| Node       | 22, 24 or 26 (Sylius 2.3 requires ^22.13 or >= 24)   |
+| Akeneo PIM | >=v6.0                                               |
 
 
 ## Installation
@@ -187,6 +188,14 @@
     ```
 
 ## Development
+
+The plugin is developed and tested with the [Sylius Test Application](https://github.com/Sylius/TestApplication):
+
+```shell
+make install    # optionally: make install SYLIUS_VERSION=2.3.0 SYMFONY_VERSION=8.1
+make phpunit
+make serve      # Symfony local web server on the test application
+```
 
 * See [How to contribute](CONTRIBUTING.md)
 * See [How to customize your import using processors](docs/customize/PROCESSORS.md)

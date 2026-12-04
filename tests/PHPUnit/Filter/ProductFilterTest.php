@@ -9,6 +9,7 @@ use Akeneo\Pim\ApiClient\Search\Operator;
 use Akeneo\Pim\ApiClient\Search\SearchBuilder;
 use donatj\MockWebServer\Response;
 use PHPUnit\Framework\Assert;
+use PHPUnit\Framework\Attributes\CoversNothing;
 use Symfony\Component\HttpFoundation\Response as HttpResponse;
 use Synolia\SyliusAkeneoPlugin\Entity\ProductFiltersRules;
 use Synolia\SyliusAkeneoPlugin\Enum\ProductFilterStatusEnum;
@@ -18,9 +19,8 @@ use Tests\Synolia\SyliusAkeneoPlugin\PHPUnit\Api\ApiTestCase;
 
 /**
  * @internal
- *
- * @coversNothing
  */
+#[CoversNothing]
 final class ProductFilterTest extends ApiTestCase
 {
     private const API_DATETIME_FORMAT = 'Y-m-d H:i:s';
@@ -85,7 +85,6 @@ final class ProductFilterTest extends ApiTestCase
         $this->productFiltersRules->setUpdatedMode(Operator::GREATER_THAN);
         $reflectionClass = new \ReflectionClass($this->productFilter);
         $method = $reflectionClass->getMethod('getUpdatedFilter');
-        $method->setAccessible(true);
         /** @var SearchBuilder $result */
         $result = $method->invoke($this->productFilter, $this->productFiltersRules, new SearchBuilder());
         $this->assertInstanceOf(SearchBuilder::class, $result);
@@ -161,7 +160,6 @@ final class ProductFilterTest extends ApiTestCase
     {
         $reflectionClass = new \ReflectionClass($this->productFilter);
         $method = $reflectionClass->getMethod('getCompletenessFilter');
-        $method->setAccessible(true);
 
         $result = $method->invoke(
             $this->productFilter,

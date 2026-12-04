@@ -1,16 +1,19 @@
 /vendor/
-**/node_modules/
-**/.*cache
+/node_modules
 /composer.lock
+/var/
 
 /etc/build/*
 !/etc/build/.gitignore
 
-/tests/Application/
-/install/Application/*.local
-/install/app-*
+/.phpunit.result.cache
+/phpunit.xml
 
-/behat.yml
-/phpspec.yml
+/tests/TestApplication/.env.local
+/tests/TestApplication/.env.*.local
 
-/.idea
+# JetBrains IDE
+/.idea/
+
+# Front-end dev dependencies of the plugin assets (eslint)
+/assets/node_modules/
