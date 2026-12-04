@@ -12,10 +12,8 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\AsController;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Synolia\SyliusAkeneoPlugin\Entity\ProductFiltersRules;
-use Synolia\SyliusAkeneoPlugin\Exceptions\ApiNotConfiguredException;
 use Synolia\SyliusAkeneoPlugin\Form\Type\ProductFilterRuleAdvancedType;
 use Synolia\SyliusAkeneoPlugin\Form\Type\ProductFilterRuleSimpleType;
-use Synolia\SyliusAkeneoPlugin\Provider\Configuration\Api\ApiConnectionProviderInterface;
 use Synolia\SyliusAkeneoPlugin\Repository\ProductFiltersRulesRepository;
 
 #[AsController]
@@ -25,20 +23,11 @@ final class ProductFilterRulesController extends AbstractController
         private EntityManagerInterface $entityManager,
         private ProductFiltersRulesRepository $productFiltersRulesRepository,
         private TranslatorInterface $translator,
-        private ApiConnectionProviderInterface $apiConnectionProvider,
     ) {
     }
 
     public function __invoke(Request $request): Response
     {
-        try {
-            $this->apiConnectionProvider->get();
-        } catch (ApiNotConfiguredException) {
-            $request->getSession()->getFlashBag()->add('error', $this->translator->trans('sylius.ui.admin.akeneo.not_configured_yet'));
-
-            return $this->redirectToRoute('sylius_akeneo_connector_api_configuration');
-        }
-
         $productFiltersRules = $this->productFiltersRulesRepository->getProductFiltersRules();
         if (!$productFiltersRules instanceof \Synolia\SyliusAkeneoPlugin\Entity\ProductFiltersRules) {
             $productFiltersRules = new ProductFiltersRules();

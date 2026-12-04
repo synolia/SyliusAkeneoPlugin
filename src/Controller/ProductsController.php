@@ -13,9 +13,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\AsController;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Synolia\SyliusAkeneoPlugin\Entity\ProductConfiguration;
-use Synolia\SyliusAkeneoPlugin\Exceptions\ApiNotConfiguredException;
 use Synolia\SyliusAkeneoPlugin\Form\Type\ProductConfigurationType;
-use Synolia\SyliusAkeneoPlugin\Provider\Configuration\Api\ApiConnectionProviderInterface;
 
 #[AsController]
 final class ProductsController extends AbstractController
@@ -24,20 +22,11 @@ final class ProductsController extends AbstractController
         private EntityManagerInterface $entityManager,
         private RepositoryInterface $productConfigurationRepository,
         private TranslatorInterface $translator,
-        private ApiConnectionProviderInterface $apiConnectionProvider,
     ) {
     }
 
     public function __invoke(Request $request): Response
     {
-        try {
-            $this->apiConnectionProvider->get();
-        } catch (ApiNotConfiguredException) {
-            $request->getSession()->getFlashBag()->add('error', $this->translator->trans('sylius.ui.admin.akeneo.not_configured_yet'));
-
-            return $this->redirectToRoute('sylius_akeneo_connector_api_configuration');
-        }
-
         /** @var ProductConfiguration $productConfiguration */
         $productConfiguration = $this->productConfigurationRepository->findOneBy([], ['id' => 'DESC']) ?? new ProductConfiguration();
 

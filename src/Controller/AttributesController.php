@@ -13,11 +13,9 @@ use Symfony\Component\HttpKernel\Attribute\AsController;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Synolia\SyliusAkeneoPlugin\Entity\AttributeAkeneoSyliusMapping;
 use Synolia\SyliusAkeneoPlugin\Entity\AttributeTypeMapping;
-use Synolia\SyliusAkeneoPlugin\Exceptions\ApiNotConfiguredException;
 use Synolia\SyliusAkeneoPlugin\Form\Type\AttributesTypeMappingType;
 use Synolia\SyliusAkeneoPlugin\Manager\SettingsManagerInterface;
 use Synolia\SyliusAkeneoPlugin\Model\SettingType;
-use Synolia\SyliusAkeneoPlugin\Provider\Configuration\Api\ApiConnectionProviderInterface;
 
 #[AsController]
 final class AttributesController extends AbstractController
@@ -28,20 +26,11 @@ final class AttributesController extends AbstractController
         private RepositoryInterface $attributeTypeMappingRepository,
         private RepositoryInterface $attributeAkeneoSyliusMappingRepository,
         private TranslatorInterface $translator,
-        private ApiConnectionProviderInterface $apiConnectionProvider,
     ) {
     }
 
     public function __invoke(Request $request): Response
     {
-        try {
-            $this->apiConnectionProvider->get();
-        } catch (ApiNotConfiguredException) {
-            $request->getSession()->getFlashBag()->add('error', $this->translator->trans('sylius.ui.admin.akeneo.not_configured_yet'));
-
-            return $this->redirectToRoute('sylius_akeneo_connector_api_configuration');
-        }
-
         /** @var AttributeTypeMapping[] $attributeTypeMappings */
         $attributeTypeMappings = $this->attributeTypeMappingRepository->findAll();
 
