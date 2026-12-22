@@ -9,6 +9,7 @@ use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Command\LockableTrait;
 use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Synolia\SyliusAkeneoPlugin\Exceptions\Command\CommandLockedException;
 use Synolia\SyliusAkeneoPlugin\Factory\PayloadFactoryInterface;
@@ -31,6 +32,18 @@ final class ImportProductsCommand extends AbstractImportCommand
         parent::__construct($akeneoLogger, $payloadFactory, $pipelineFactory);
     }
 
+    protected function configure(): void
+    {
+        parent::configure();
+
+        $this->addOption(
+            'disable-removed-variants',
+            null,
+            InputOption::VALUE_NONE,
+            'Disable the product variants of product models which no longer exist in Akeneo',
+        );
+    }
+
     /**
      * {@inheritdoc}
      */
@@ -39,6 +52,11 @@ final class ImportProductsCommand extends AbstractImportCommand
         try {
             $this->preExecute();
             $payload = $this->payloadFactory->createFromCommand(ProductPayload::class, $input, $output);
+
+            if ($payload instanceof ProductPayload) {
+                $payload->setDisableRemovedVariants((bool) $input->getOption('disable-removed-variants'));
+            }
+
             $this->pipeline->process($payload);
 
             $this->postExecute();
