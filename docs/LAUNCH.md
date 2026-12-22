@@ -49,6 +49,15 @@ It only processes the rest of the data in the temp table.
 Fetch all pages then start processing the batches.
 This allows you to recover the import process by launching the command again with the `--continue` argument
 
+`--disable-removed-variants` (`akeneo:import:products` only)
+
+Once the products are imported, disable the variants of the products imported from Akeneo product models
+when their variant product no longer exists under these product models in Akeneo.
+Variants are disabled rather than deleted, as a variant which has been ordered cannot be deleted.
+Every product model is checked, whatever the filters of the import, by requesting Akeneo for the variant products of 50 product models at a time.
+The variants of a product are left untouched when none of them exists in Akeneo anymore.
+A variant disabled this way is not enabled again by a later import.
+
 ### Logs
 
 #### Show logs in console output

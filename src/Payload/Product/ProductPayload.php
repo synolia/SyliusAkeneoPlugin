@@ -19,6 +19,8 @@ final class ProductPayload extends AbstractPayload
 
     private PageInterface $resources;
 
+    private bool $disableRemovedVariants = false;
+
     public function __construct(
         AkeneoPimClientInterface $akeneoPimClient,
         ?CommandContextInterface $commandContext = null,
@@ -37,6 +39,16 @@ final class ProductPayload extends AbstractPayload
     public function setResources(PageInterface $resources): void
     {
         $this->resources = $resources;
+    }
+
+    public function isDisableRemovedVariants(): bool
+    {
+        return $this->disableRemovedVariants;
+    }
+
+    public function setDisableRemovedVariants(bool $disableRemovedVariants): void
+    {
+        $this->disableRemovedVariants = $disableRemovedVariants;
     }
 
     public function createBatchMessage(array $items): BatchMessageInterface
